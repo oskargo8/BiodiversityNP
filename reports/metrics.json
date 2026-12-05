@@ -1,0 +1,264 @@
+{
+  "data_quality": {
+    "n_species_rows": 5824,
+    "n_unique_species": 5541,
+    "n_duplicated_species_rows": 283,
+    "n_status_conflicts": 2,
+    "status_conflict_species": [
+      "Canis lupus",
+      "Oncorhynchus mykiss"
+    ],
+    "n_observation_rows": 23296,
+    "n_exact_duplicate_observation_rows": 15,
+    "n_duplicate_species_park_keys": 1132,
+    "records_match_observation_rows": true,
+    "missing_in_observations": [],
+    "missing_in_species": []
+  },
+  "category_independence": {
+    "chi2": 426.66729690562795,
+    "dof": 6,
+    "p_value": 5.146759135430123e-89,
+    "cramers_v": 0.2774920869354474
+  },
+  "abundance_by_status": {
+    "kruskal_h": 239.32784362190068,
+    "kruskal_p": 1.2947815766262705e-50,
+    "spearman_rho_risk": -0.2032049854251158,
+    "spearman_p": 1.001118864496667e-52
+  },
+  "glm_overdispersion_ratio": 1.6858816621580754,
+  "protection_model": {
+    "best": "blend (logreg+gbm)",
+    "scores": [
+      {
+        "model": "blend (logreg+gbm)",
+        "roc_auc": 0.9282948078658217,
+        "avg_precision": 0.5922648321295128,
+        "best_f1": 0.5893416927899685,
+        "threshold": 0.9709438729471215,
+        "balanced_acc@thr": 0.7582803881650098,
+        "brier": NaN
+      },
+      {
+        "model": "logreg | all",
+        "roc_auc": 0.9374785111033779,
+        "avg_precision": 0.5888137589677103,
+        "best_f1": 0.5696594427244581,
+        "threshold": 0.8599543725837985,
+        "balanced_acc@thr": 0.7521343032596441,
+        "brier": 0.044479180259033434
+      },
+      {
+        "model": "random forest | all_dense",
+        "roc_auc": 0.9306525956503349,
+        "avg_precision": 0.5783446613820603,
+        "best_f1": 0.5602240896358543,
+        "threshold": 0.3721286492068136,
+        "balanced_acc@thr": 0.7720562034928182,
+        "brier": 0.021077715955150306
+      },
+      {
+        "model": "hist gbm | all_dense",
+        "roc_auc": 0.9051862996172112,
+        "avg_precision": 0.5588670483148706,
+        "best_f1": 0.5611111111111112,
+        "threshold": 0.5656956601172038,
+        "balanced_acc@thr": 0.7746630020066723,
+        "brier": 0.025659677276370464
+      },
+      {
+        "model": "logreg | abundance",
+        "roc_auc": 0.9058531065911786,
+        "avg_precision": 0.4758439095703097,
+        "best_f1": 0.4458598726114649,
+        "threshold": 0.9178999188009421,
+        "balanced_acc@thr": 0.6894695550522089,
+        "brier": 0.11540847249311037
+      },
+      {
+        "model": "logreg | taxonomy+meta",
+        "roc_auc": 0.7978590286706161,
+        "avg_precision": 0.11401965733355815,
+        "best_f1": 0.2376237623762376,
+        "threshold": 0.7920911961156822,
+        "balanced_acc@thr": 0.718454820701856,
+        "brier": 0.15710154523546718
+      },
+      {
+        "model": "logreg | text",
+        "roc_auc": 0.6634250123463478,
+        "avg_precision": 0.06470307811546698,
+        "best_f1": 0.11722272317403065,
+        "threshold": 0.3379214129967377,
+        "balanced_acc@thr": 0.6009040443926743,
+        "brier": 0.08129235883740539
+      },
+      {
+        "model": "dummy (prior)",
+        "roc_auc": 0.4976531520174037,
+        "avg_precision": 0.032108412990074456,
+        "best_f1": 0.06258741258741259,
+        "threshold": 0.03225806451612903,
+        "balanced_acc@thr": 0.5,
+        "brier": 0.031261120678020955
+      }
+    ]
+  },
+  "status_model": {
+    "scores": [
+      {
+        "model": "logreg | all",
+        "macro_f1": 0.6388765370807923,
+        "balanced_acc": 0.6938782685449814,
+        "weighted_f1": 0.9484911339626592
+      },
+      {
+        "model": "hist gbm | all_dense",
+        "macro_f1": 0.5708409566358188,
+        "balanced_acc": 0.5717225871207162,
+        "weighted_f1": 0.9649856998007902
+      }
+    ],
+    "per_class": [
+      {
+        "status": "No Intervention",
+        "support": 5362,
+        "f1": 0.9655436447166922
+      },
+      {
+        "status": "Species of Concern",
+        "support": 151,
+        "f1": 0.3633217993079585
+      },
+      {
+        "status": "In Recovery",
+        "support": 3,
+        "f1": 0.0
+      },
+      {
+        "status": "Threatened",
+        "support": 10,
+        "f1": 0.9
+      },
+      {
+        "status": "Endangered",
+        "support": 15,
+        "f1": 0.9655172413793104
+      }
+    ],
+    "ordinal": {
+      "spearman_rho": 0.23141054409835868,
+      "spearman_p": 2.923427588014749e-68,
+      "quadratic_kappa": 0.7112443083314024,
+      "mae_protected_only": 0.45447476544602694,
+      "mean_pred_by_status": {
+        "No Intervention": 0.06686067814844686,
+        "Species of Concern": 0.57922213088516,
+        "In Recovery": 0.9155561182453718,
+        "Threatened": 2.956920506678043,
+        "Endangered": 3.8532325975615445
+      }
+    }
+  },
+  "category_nlp": {
+    "scores": [
+      {
+        "model": "linear SVM",
+        "accuracy": 0.9047103410936654,
+        "macro_f1": 0.7674335686396666
+      },
+      {
+        "model": "logreg",
+        "accuracy": 0.8906334596643205,
+        "macro_f1": 0.737482502068682
+      },
+      {
+        "model": "complement NB",
+        "accuracy": 0.8130301389640859,
+        "macro_f1": 0.6675363990221677
+      },
+      {
+        "model": "majority class",
+        "accuracy": 0.7691752391265114,
+        "macro_f1": 0.12421853368502354
+      }
+    ]
+  },
+  "abundance_regression": [
+    {
+      "model": "Poisson GLM | park+category+status",
+      "poisson_deviance": 3.442262522939885,
+      "d2_explained": 0.8973085927958078,
+      "mae": 15.768071481954586
+    },
+    {
+      "model": "Poisson GLM | + park x category",
+      "poisson_deviance": 3.4458158495829814,
+      "d2_explained": 0.897202588064674,
+      "mae": 15.773341699194123
+    },
+    {
+      "model": "HistGBM (poisson loss) | rich",
+      "poisson_deviance": 3.4859625960172056,
+      "d2_explained": 0.8960049089630583,
+      "mae": 15.850395153811304
+    },
+    {
+      "model": "intercept only",
+      "poisson_deviance": 33.520453333503035,
+      "d2_explained": 0.0,
+      "mae": 58.72950871550019
+    }
+  ],
+  "clustering": {
+    "k": 2,
+    "silhouette": [
+      {
+        "k": 2,
+        "silhouette": 0.2199120449014022,
+        "inertia": 18633.014330093392
+      },
+      {
+        "k": 3,
+        "silhouette": 0.20011964392452644,
+        "inertia": 14702.406640813393
+      },
+      {
+        "k": 4,
+        "silhouette": 0.19510263838967878,
+        "inertia": 12270.265905990555
+      },
+      {
+        "k": 5,
+        "silhouette": 0.194120318896858,
+        "inertia": 10545.807041703103
+      },
+      {
+        "k": 6,
+        "silhouette": 0.1794500267176548,
+        "inertia": 9677.705656465841
+      },
+      {
+        "k": 7,
+        "silhouette": 0.1757230735755221,
+        "inertia": 9059.707258508295
+      },
+      {
+        "k": 8,
+        "silhouette": 0.17484164465572172,
+        "inertia": 8513.337574406189
+      }
+    ],
+    "anomaly_eval": {
+      "n_flagged": 56,
+      "protected_share_among_flagged": 0.48214285714285715,
+      "protected_share_overall": 0.03230463815195813,
+      "lift": 14.924880287310454,
+      "roc_auc_score_vs_protected": 0.7542462059725068,
+      "endangered_or_threatened_flagged": 25,
+      "endangered_or_threatened_total": 25
+    }
+  },
+  "runtime_seconds": 170.8
+}
