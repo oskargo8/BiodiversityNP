@@ -20,7 +20,10 @@ def _md_table(df: pd.DataFrame, floatfmt: str = ".3f") -> str:
             df[c] = df[c].map(lambda v: "" if pd.isna(v) else format(v, floatfmt))
     header = "| " + " | ".join(map(str, df.columns)) + " |"
     sep = "| " + " | ".join("---" for _ in df.columns) + " |"
-    body = ["| " + " | ".join(str(v) for v in row) + " |" for row in df.itertuples(index=False)]
+    def cell(v) -> str:
+        return str(v).replace("|", "\\|")
+
+    body = ["| " + " | ".join(cell(v) for v in row) + " |" for row in df.itertuples(index=False)]
     return "\n".join([header, sep, *body])
 
 
@@ -163,7 +166,9 @@ def write_markdown(path: Path, **r) -> None:
     base_rate = n_pos / r["n_species"]
     status_irr = r["irr"][r["irr"]["term"].str.startswith("status")][["term", "irr", "ci_low", "ci_high"]]
     park_irr = r["irr"][r["irr"]["term"].str.startswith("park")][["term", "irr", "ci_low", "ci_high"]]
-    alpha = r["alpha"][["park", "richness", "sightings", "shannon", "simpson", "evenness", "hill_q1", "hill_q2"]]
+    alpha = r["alpha"][["park", "richness", "sightings", "shannon", "simpson", "evenness", "hill_q1", "hill_q2"]].copy()
+    alpha["simpson"] = alpha["simpson"].map(lambda v: f"{v:.6f}")
+    alpha["evenness"] = alpha["evenness"].map(lambda v: f"{v:.4f}")
     pw = r["abund"]["pairwise"][["status", "n", "median", "cliffs_delta", "p_holm"]]
     sig_pairs = r["pairwise"][r["pairwise"]["significant"]]
     ae = clus.anomaly_eval

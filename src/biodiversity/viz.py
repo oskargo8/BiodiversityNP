@@ -12,6 +12,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+import matplotlib.ticker  # noqa: E402,F401
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
@@ -96,6 +97,7 @@ def irr_forest(tidy: pd.DataFrame, path: Path) -> Path:
     ax.axvline(1, color=NEUTRAL, linewidth=1, linestyle="--")
     ax.set_xscale("log")
     ax.set_xticks([0.25, 0.5, 1, 2, 3], ["0.25", "0.5", "1", "2", "3"])
+    ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
     ax.set_yticks(y, t["term"])
     ax.set_xlabel("incidence rate ratio vs. baseline (log scale)  —  baseline: Bryce / Vascular Plant / No Intervention")
     ax.grid(axis="y", visible=False)
